@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mounesh Kumar | Technical Product Specialist & Compliance Engineer</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --accent: #2563eb;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 8rem 2rem 5rem 2rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.05rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            background-color: rgba(37, 99, 235, 0.2);
+            border: 1px solid var(--accent);
+            color: #60a5fa;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent);
+            margin-top: 0.5rem;
+        }
+
+        /* About Section */
+        .about-text {
+            color: #334155;
+            font-size: 1.05rem;
+            max-width: 900px;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Grid Framework for Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .skill-card ul {
+            list-style: none;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .skill-card li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Timeline / Experience Layout */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 2rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        .time-meta {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .company-meta {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .job-desc {
+            list-style-position: inside;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .job-desc li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-details {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-info-block h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-info-block p, .contact-info-block a {
+            font-size: 1.1rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-info-block a:hover {
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            border-top: 1px solid #334155;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Mounesh Kumar</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-container">
+            <h1>Mounesh Kumar</h1>
+            <p>Technical Product Specialist & Product Compliance Engineer</p>
+            <div class="badge-container">
+                <span class="badge">Aerospace REACH</span>
+                <span class="badge">RoHS & WEEE Frameworks</span>
+                <span class="badge">ECCN & HSN Trade Data Knowledge</span>
+                <span class="badge">Power BI Analytics</span>
+                <span class="badge">Executive MBA</span>
+            </div>
+            <a href="#contact" class="btn">Get In Touch</a>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="about">
+            <h2>Professional Profile</h2>
+            <div class="about-text">
+                <p>I am a Mechanical Engineer and Technical Product Specialist with an established background in managing product integrity, regulatory affairs, and global trade compliance across highly regulated domains. My career spans end-to-end product lifecycle governance, material data workflows, and risk mitigation within the <strong>Defense, Industrial Machinery, Medical Devices, and Aerospace sectors</strong>.</p>
+                <p>What connects my cross-industry experience is a proven ability to master complex international regulatory frameworks where operational failure is not an option. Whether auditing complex Bill of Materials (BOM), evaluating substance risks, or navigating international border constraints, I focus on protecting global supply chains from disruptions while ensuring seamless market access.</p>
+                <p>Currently, I operate as a System Engineer at Tata Consultancy Services, serving as a specialized Material Compliance Engineer for Collins Aerospace. To complement my technical execution, I am pursuing an Executive MBA to bridge the gap between microscopic engineering data and macroscopic corporate strategy, operational efficiency, and sustainable eco-design.</p>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Technical & Core Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Compliance Frameworks</h3>
+                    <ul>
+                        <li>Aerospace REACH</li>
+                        <li>RoHS Compliance</li>
+                        <li>WEEE Directives</li>
+                        <li>CA Prop 65 & EU MDR</li>
+                        <li>SCIP Product Reporting</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Trade & Risk Governance</h3>
+                    <ul>
+                        <li>ECCN Export Controls</li>
+                        <li>HSN Customs Classifications</li>
+                        <li>BOM Analysis & Risk Auditing</li>
+                        <li>Material of Concern (MoC)</li>
+                        <li>Supplier Declaration Tracking</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Systems & Data Science</h3>
+                    <ul>
+                        <li>Microsoft Power BI</li>
+                        <li>SAP PP (Production Planning)</li>
+                        <li>Excel VBA & Power Query</li>
+                        <li>Siemens Teamcenter PLM</li>
+                        <li>GenAI Prompt Engineering</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Design Engineering</h3>
+                    <ul>
+                        <li>Siemens NX</li>
+                        <li>CATIA</li>
+                        <li>AutoCAD</li>
+                        <li>Mechanical Systems Design</li>
+                        <li>Engineering Drawings</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="time-meta">June 2025 – Present</div>
+                    <div class="job-title">System Engineer — Technical Product Specialist</div>
+                    <div class="company-meta">Tata Consultancy Services | Client Project: Collins Aerospace</div>
+                    <ul class="job-desc">
+                        <li><strong>Aerospace REACH Governance:</strong> Evaluate chemical substances across complex aviation Bills of Materials (BOM) to ensure absolute compliance with global environmental laws.</li>
+                        <li><strong>Time-Critical Execution:</strong> Leverage working knowledge of trade regulations (ECCN/HSN) to navigate aerospace-spec components, keeping milestones aligned with strict customer timelines.</li>
+                        <li><strong>Cross-Domain Expertise:</strong> Deploy an engineering background spanning Defense, Medical, and Heavy Machinery sectors to seamlessly adapt to high-stakes regulatory environments.</li>
+                        <li><strong>Supply Chain Mitigation:</strong> Proactively identify Materials of Concern (MoC) early in the lifecycle to eliminate bottlenecks and protect production continuity.</li>
+                        <li><strong>Data Analytics:</strong> Build customized Power BI tracking models to give leadership real-time visibility into product compliance health.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-meta">Jan 2024 – June 2025</div>
+                    <div class="job-title">Engineer — Trade & Design Compliance</div>
+                    <div class="company-meta">Creative Synergies Consulting India</div>
+                    <ul class="job-desc">
+                        <li>Optimized trade compliance processes, reducing ECCN classification turnaround time by 30% through improved data workflows.</li>
+                        <li>Led global initiatives to standardize HSN and Schedule B coding, enhancing accuracy in customs reporting metrics.</li>
+                        <li>Developed automated interactive dashboards using Power BI & Excel VBA to accelerate corporate regulatory alignment.</li>
+                        <li>Utilized Siemens NX and Teamcenter PLM to streamline design workflows, BOM management, and compliance validation tracking.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-meta">Sep 2022 – Jan 2024</div>
+                    <div class="job-title">Associate Compliance Engineer</div>
+                    <div class="company-meta">TE Connectivity (Under Padmavathi Consultants)</div>
+                    <ul class="job-desc">
+                        <li>Conducted product risk assessments and quality control checks for medical devices, decreasing compliance gaps by 35%.</li>
+                        <li>Spearheaded a dedicated KPI Project optimizing REACH, RoHS, CMRT, and CA Prop 65 data extraction routines.</li>
+                        <li>Automated high-volume material compliance data validation pipelines using Power Query, eliminating manual errors by 45%.</li>
+                        <li>Verified over 1,500 individual supplier material declarations and tracked SCIP database components for chemical safety.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="time-meta">Feb 2022 – Sep 2022</div>
+                    <div class="job-title">GAAP Graduate Apprentice Trainee</div>
+                    <div class="company-meta">Bharat Electronics Limited (BEL)</div>
+                    <ul class="job-desc">
+                        <li>Managed defense product manufacturing scheduling workflows within SAP PP, securing 100% on-time processing targets.</li>
+                        <li>Oversaw material routing and work center configuration matrices, driving a 25% refinement in system data accuracy.</li>
+                        <li>Evaluated engineering certifications (COC, COO, TMR) for 600+ physical components to ensure total ISO protocol alignment.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education & Training</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time-meta">2025 – Present</div>
+                    <div class="job-title">Executive MBA (Operations & Strategic Management)</div>
+                    <div class="company-meta">PES University</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-meta">2015 – 2019</div>
+                    <div class="job-title">Bachelor of Engineering (B.E.), Mechanical Engineering</div>
+                    <div class="company-meta">Acharya Institute of Technology</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact & Links</h2>
+            <div class="contact-details">
+                <div class="contact-info-block">
+                    <h3>Email</h3>
+                    <p><a href="mailto:mouneshacharya5@gmail.com">mouneshacharya5@gmail.com</a></p>
+                </div>
+                <div class="contact-info-block">
+                    <h3>Phone</h3>
+                    <p>+91 9880500970</p>
+                </div>
+                <div class="contact-info-block">
+                    <h3>Location</h3>
+                    <p>Bengaluru, India</p>
+                </div>
+                <div class="contact-info-block">
+                    <h3>LinkedIn</h3>
+                    <p><a href="https://www.linkedin.com/in/mounesh-kumar-65a672b1" target="_blank">Connect on LinkedIn</a></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mounesh Kumar. All Rights Reserved. | Designed for Regulatory Excellence & Sustainability.</p>
+    </footer>
+
+</body>
+</html>
